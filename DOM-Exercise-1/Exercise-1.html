@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magical Spell Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+        text-align: center;
+      }
+
+      #spellArea {
+        margin: 20px auto;
+        padding: 30px;
+        min-height: 60px;
+        border: 2px solid #333;
+        border-radius: 8px;
+        background-color: #f4f4f4;
+        font-size: 1.4rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease;
+      }
+
+      #ingredientsList {
+        list-style-position: inside;
+        padding: 0;
+        margin: 20px 0;
+      }
+
+      button {
+        padding: 10px 18px;
+        margin: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Task 1: Set Up the Spellbook -->
+    <h1>Welcome to the Magical Spell Generator!</h1>
+    <div id="spellArea">Your spell will appear here...</div>
+
+    <!-- Task 2: Add the Spell Ingredients -->
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+
+    <button id="generateButton">Generate Spell</button>
+    <!-- Task 6: Add a Reset Button -->
+    <button id="resetButton">Reset</button>
+
+    <script>
+      const spellArea = document.getElementById("spellArea");
+      const generateButton = document.getElementById("generateButton");
+      const resetButton = document.getElementById("resetButton");
+      const ingredients = document.querySelectorAll("#ingredientsList li");
+
+      const DEFAULT_TEXT = "Your spell will appear here...";
+      const DEFAULT_BG = "#f4f4f4";
+      let countdownTimer = null;
+
+      // Helper for Task 4: Generate a random hex color
+      function getRandomColor() {
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      // Tasks 3, 4 & 5: Generate spell with countdown and random color
+      generateButton.addEventListener("click", () => {
+        // Clear any running countdown if the button is clicked again
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+        }
+
+        let count = 3;
+        spellArea.textContent = count;
+
+        countdownTimer = setInterval(() => {
+          count--;
+
+          if (count > 0) {
+            spellArea.textContent = count;
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+
+            const randomIndex = Math.floor(Math.random() * ingredients.length);
+            const selectedIngredient = ingredients[randomIndex].textContent;
+
+            spellArea.textContent = `Spell Cast: ${selectedIngredient}!`;
+            spellArea.style.backgroundColor = getRandomColor();
+          }
+        }, 1000);
+      });
+
+      // Task 6: Reset spellArea to its default state
+      resetButton.addEventListener("click", () => {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        spellArea.textContent = DEFAULT_TEXT;
+        spellArea.style.backgroundColor = DEFAULT_BG;
+      });
+    </script>
+  </body>
+</html>
